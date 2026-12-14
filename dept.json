@@ -1,0 +1,217 @@
+{
+  "lockfile": "./pnpm-lock.yaml",
+  "format": "pnpm-lock.yaml",
+  "weights": {
+    "major": 30,
+    "minor": 3,
+    "patch": 1
+  },
+  "total": 137,
+  "lag": {
+    "major": 2,
+    "minor": 15,
+    "patch": 32
+  },
+  "packages": 14,
+  "outdated": 9,
+  "errors": 0,
+  "libyear": 0.4479908801683271,
+  "rows": [
+    {
+      "name": "@types/node",
+      "package": "@types/node",
+      "kind": "dev",
+      "current": "25.9.12",
+      "latest": "26.6.12",
+      "lag": {
+        "major": 1,
+        "minor": 6,
+        "patch": 18
+      },
+      "score": 66,
+      "libyear": 0.04152746089689964
+    },
+    {
+      "name": "hono",
+      "package": "hono",
+      "kind": "prod",
+      "current": "4.13.23",
+      "latest": "5.0.3",
+      "lag": {
+        "major": 1,
+        "minor": 0,
+        "patch": 6
+      },
+      "score": 36,
+      "libyear": 0.0478096876822065
+    },
+    {
+      "name": "@cloudflare/workers-types",
+      "package": "@cloudflare/workers-types",
+      "kind": "dev",
+      "current": "5.20261203.1",
+      "latest": "5.20261211.1",
+      "lag": {
+        "major": 0,
+        "minor": 6,
+        "patch": 0
+      },
+      "score": 18,
+      "libyear": 0.025925070347554948
+    },
+    {
+      "name": "wrangler",
+      "package": "wrangler",
+      "kind": "dev",
+      "current": "4.171.0",
+      "latest": "4.173.1",
+      "lag": {
+        "major": 0,
+        "minor": 2,
+        "patch": 3
+      },
+      "score": 9,
+      "libyear": 0.019042797931401626
+    },
+    {
+      "name": "@hono/vite-build",
+      "package": "@hono/vite-build",
+      "kind": "dev",
+      "current": "1.12.0",
+      "latest": "1.13.0",
+      "lag": {
+        "major": 0,
+        "minor": 1,
+        "patch": 0
+      },
+      "score": 3,
+      "libyear": 0.005511540801581869
+    },
+    {
+      "name": "vite",
+      "package": "vite",
+      "kind": "dev",
+      "current": "8.4.1",
+      "latest": "8.4.3",
+      "lag": {
+        "major": 0,
+        "minor": 0,
+        "patch": 2
+      },
+      "score": 2,
+      "libyear": 0.03353816513296322
+    },
+    {
+      "name": "@biomejs/biome",
+      "package": "@biomejs/biome",
+      "kind": "dev",
+      "current": "2.6.10",
+      "latest": "2.6.11",
+      "lag": {
+        "major": 0,
+        "minor": 0,
+        "patch": 1
+      },
+      "score": 1,
+      "libyear": 0.025235093923492283
+    },
+    {
+      "name": "marked",
+      "package": "marked",
+      "kind": "prod",
+      "current": "18.4.0",
+      "latest": "18.4.1",
+      "lag": {
+        "major": 0,
+        "minor": 0,
+        "patch": 1
+      },
+      "score": 1,
+      "libyear": 0.020448196314041624
+    },
+    {
+      "name": "tsx",
+      "package": "tsx",
+      "kind": "dev",
+      "current": "4.23.15",
+      "latest": "4.23.16",
+      "lag": {
+        "major": 0,
+        "minor": 0,
+        "patch": 1
+      },
+      "score": 1,
+      "libyear": 0.2289528671381854
+    },
+    {
+      "name": "@hono/vite-dev-server",
+      "package": "@hono/vite-dev-server",
+      "kind": "dev",
+      "current": "0.26.1",
+      "latest": "0.26.1",
+      "lag": {
+        "major": 0,
+        "minor": 0,
+        "patch": 0
+      },
+      "score": 0,
+      "libyear": 0.0
+    },
+    {
+      "name": "honox",
+      "package": "honox",
+      "kind": "prod",
+      "current": "0.1.63",
+      "latest": "0.1.63",
+      "lag": {
+        "major": 0,
+        "minor": 0,
+        "patch": 0
+      },
+      "score": 0,
+      "libyear": 0.0
+    },
+    {
+      "name": "husky",
+      "package": "husky",
+      "kind": "dev",
+      "current": "9.1.7",
+      "latest": "9.1.7",
+      "lag": {
+        "major": 0,
+        "minor": 0,
+        "patch": 0
+      },
+      "score": 0,
+      "libyear": 0.0
+    },
+    {
+      "name": "typescript",
+      "package": "typescript",
+      "kind": "dev",
+      "current": "7.0.2",
+      "latest": "7.0.2",
+      "lag": {
+        "major": 0,
+        "minor": 0,
+        "patch": 0
+      },
+      "score": 0,
+      "libyear": 0.0
+    },
+    {
+      "name": "vitest",
+      "package": "vitest",
+      "kind": "dev",
+      "current": "5.1.2",
+      "latest": "5.1.2",
+      "lag": {
+        "major": 0,
+        "minor": 0,
+        "patch": 0
+      },
+      "score": 0,
+      "libyear": 0.0
+    }
+  ]
+}
