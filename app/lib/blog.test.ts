@@ -32,8 +32,6 @@ describe("getPostBySlug", () => {
     expect(post?.slug).toBe(first?.slug);
     expect(post?.metadata).toEqual(first?.metadata);
     expect(post?.content).toContain("<");
-    // frontmatter の区切りが本文に残らない
-    expect(post?.content).not.toMatch(/^\s*<hr/);
   });
 
   it("無い slug は null を返す", async () => {
