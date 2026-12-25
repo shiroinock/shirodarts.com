@@ -78,6 +78,8 @@ nix build github:shiroinock/shirodarts.com
 
 `nix build` は `pnpm-lock.yaml` から取り込んだ依存を `flake.nix` の `pnpmDeps` のハッシュで固めて、ネットに出ずにビルドします。`pnpm-lock.yaml` を変えたら、`pnpmDeps` の `hash` を `pkgs.lib.fakeHash` にして `nix build` を流し、出てきた値に差し替えてください。
 
+`nix develop` の中で依存を入れる `pnpm install` も、これまでどおり safe-chain を通して流してください(`nix build` の依存の取り込みは safe-chain を通らず、`pnpm-lock.yaml` のハッシュで固まります)。
+
 direnv を使うなら、`.envrc` の `use flake` で `nix develop` の環境に自動で入れます。
 
 ## Security

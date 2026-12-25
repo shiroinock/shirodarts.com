@@ -14,13 +14,18 @@
         "aarch64-linux"
       ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+
+      # Node は 24。pnpm は nixpkgs のもの(package.json の packageManager と major をそろえる)
+      toolchain = pkgs: {
+        nodejs = pkgs.nodejs_24;
+        pnpm = pkgs.pnpm_12;
+      };
     in
     {
       packages = forAllSystems (
         pkgs:
         let
-          nodejs = pkgs.nodejs_24;
-          pnpm = pkgs.pnpm_12;
+          inherit (toolchain pkgs) nodejs pnpm;
         in
         {
           default = pkgs.stdenv.mkDerivation (finalAttrs: {
@@ -61,8 +66,7 @@
       devShells = forAllSystems (
         pkgs:
         let
-          nodejs = pkgs.nodejs_24;
-          pnpm = pkgs.pnpm_12;
+          inherit (toolchain pkgs) nodejs pnpm;
         in
         {
           default = pkgs.mkShell {
