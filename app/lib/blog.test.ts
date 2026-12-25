@@ -37,6 +37,12 @@ describe("excerpt", () => {
       "&#x110000; &#99999999; &#xD800; &foo;",
     );
     expect(excerpt("<p>&#38;lt;</p>")).toBe("&lt;");
+    // Object.prototype のメンバーの名前を引かない
+    expect(excerpt("<p>&constructor; &toString; &__proto__;</p>")).toBe(
+      "&constructor; &toString; &__proto__;",
+    );
+    // NUL などの制御文字は戻さない
+    expect(excerpt("<p>&#0; &#x1f; &#x7f;</p>")).toBe("&#0; &#x1f; &#x7f;");
   });
 
   it("表のセルの間に空白を入れる", () => {

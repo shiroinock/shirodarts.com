@@ -81,7 +81,11 @@ describe("記事", () => {
 
 describe("記事の別の書き方の URL", () => {
   it("パーセントエンコードした URL でも、canonical は記事の slug から作る", async () => {
-    const encoded = `%${(postSlug.codePointAt(0) ?? 0).toString(16)}${postSlug.slice(1)}`;
+    const [firstChar = ""] = Array.from(postSlug);
+    const percent = Array.from(new TextEncoder().encode(firstChar))
+      .map((byte) => `%${byte.toString(16).padStart(2, "0")}`)
+      .join("");
+    const encoded = `${percent}${postSlug.slice(firstChar.length)}`;
     const res = await app.request(`/blog/${encoded}`);
     const head = (await res.text()).match(/<head\b[^>]*>([\s\S]*?)<\/head>/)?.[1] ?? "";
 

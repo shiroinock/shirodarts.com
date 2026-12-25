@@ -9,22 +9,28 @@ export interface PostMetadata {
 
 const EXCERPT_LENGTH = 120;
 
-const NAMED_ENTITIES: Record<string, string> = {
-  nbsp: " ",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  amp: "&",
-};
+const NAMED_ENTITIES = new Map([
+  ["nbsp", " "],
+  ["lt", "<"],
+  ["gt", ">"],
+  ["quot", '"'],
+  ["apos", "'"],
+  ["amp", "&"],
+]);
 
-/** 実体参照を 1 つ戻す。不正な値(範囲外・サロゲート)はそのまま残す */
+/** 実体参照を 1 つ戻す。不正な値(NUL などの制御文字・範囲外・サロゲート)や知らない名前はそのまま残す */
 function decodeEntity(match: string, body: string): string {
-  const named = NAMED_ENTITIES[body.toLowerCase()];
+  const named = NAMED_ENTITIES.get(body.toLowerCase());
   if (named !== undefined) {
     return named;
   }
   const code = /^#x/i.test(body) ? Number.parseInt(body.slice(2), 16) : Number(body.slice(1));
-  const valid = Number.isInteger(code) && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff);
+  const valid =
+    Number.isInteger(code) &&
+    code >= 0x20 &&
+    code <= 0x10ffff &&
+    !(code >= 0x7f && code <= 0x9f) &&
+    !(code >= 0xd800 && code <= 0xdfff);
   return valid ? String.fromCodePoint(code) : match;
 }
 
