@@ -1,0 +1,84 @@
+{
+  description = "shirodarts.com";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+  };
+
+  outputs =
+    { self, nixpkgs }:
+    let
+      systems = [
+        "aarch64-darwin"
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
+      forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+    in
+    {
+      packages = forAllSystems (
+        pkgs:
+        let
+          nodejs = pkgs.nodejs_24;
+          pnpm = pkgs.pnpm_12;
+        in
+        {
+          default = pkgs.stdenv.mkDerivation (finalAttrs: {
+            pname = "shirodarts-com";
+            version = "0-unstable";
+            src = ./.;
+
+            nativeBuildInputs = [
+              nodejs
+              pnpm
+              pkgs.pnpmConfigHook
+            ];
+
+            # 依存は pnpm-lock.yaml から取り込み、このハッシュで固める。
+            # pnpm-lock.yaml を変えたら、ここも直す(lib.fakeHash にして一度ビルドすると、正しい値が出る)。
+            pnpmDeps = pkgs.fetchPnpmDeps {
+              inherit (finalAttrs) pname version src;
+              inherit pnpm;
+              fetcherVersion = 5;
+              hash = "sha256-FqusALagVWsPSZkkqZYsNhBCQWv8XTw1agXEe0EvYT0=";
+            };
+
+            buildPhase = ''
+              runHook preBuild
+              pnpm build
+              runHook postBuild
+            '';
+
+            installPhase = ''
+              runHook preInstall
+              cp -r dist $out
+              runHook postInstall
+            '';
+          });
+        }
+      );
+
+      devShells = forAllSystems (
+        pkgs:
+        let
+          nodejs = pkgs.nodejs_24;
+          pnpm = pkgs.pnpm_12;
+        in
+        {
+          default = pkgs.mkShell {
+            packages = [
+              nodejs
+              pnpm
+              pkgs.gitleaks
+            ];
+          };
+        }
+      );
+
+      formatter = forAllSystems (pkgs: pkgs.nixfmt);
+
+      checks = forAllSystems (pkgs: {
+        default = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      });
+    };
+}

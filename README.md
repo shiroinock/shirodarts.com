@@ -58,6 +58,28 @@ pnpm preview
 pnpm deploy:cf
 ```
 
+## Nix
+
+flake で、Node 24・pnpm・gitleaks がそろった開発環境と、サイトのビルドを用意しています。Nix は使わなくても開発できます。
+
+```bash
+# 開発環境(Node 24・pnpm・gitleaks)
+nix develop
+
+# サイトをビルド(./result に dist と同じ中身が出ます)
+nix build
+
+# flake の検査(ビルドを含む)
+nix flake check
+
+# GitHub から直接ビルド
+nix build github:shiroinock/shirodarts.com
+```
+
+`nix build` は `pnpm-lock.yaml` から取り込んだ依存を `flake.nix` の `pnpmDeps` のハッシュで固めて、ネットに出ずにビルドします。`pnpm-lock.yaml` を変えたら、`pnpmDeps` の `hash` を `pkgs.lib.fakeHash` にして `nix build` を流し、出てきた値に差し替えてください。
+
+direnv を使うなら、`.envrc` の `use flake` で `nix develop` の環境に自動で入れます。
+
 ## Security
 
 このプロジェクトは機密情報保護のため、以下の多層防御を実装しています：
