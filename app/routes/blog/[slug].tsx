@@ -165,7 +165,7 @@ export default async function BlogPost(c: Context) {
 
   const { title, date } = post.metadata;
   // 入ってきた path ではなく、見つけた記事の slug から作る(別の書き方の URL でも canonical は 1 つ)
-  const postPath = `/blog/${post.slug}`;
+  const postPath = `/blog/${encodeURIComponent(post.slug)}`;
   const description = post.metadata.description || excerpt(post.content, title);
 
   return c.render(
