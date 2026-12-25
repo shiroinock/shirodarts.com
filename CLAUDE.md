@@ -38,6 +38,7 @@ pnpm deploy:cf          # Deploy to Cloudflare Pages
 pnpm lint               # Check with Biome
 pnpm lint:fix           # Auto-fix
 pnpm typecheck          # Type check only
+pnpm test               # Run tests (vitest)
 ```
 
 ## Code Style
