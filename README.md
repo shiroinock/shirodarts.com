@@ -80,6 +80,8 @@ nix build github:shiroinock/shirodarts.com
 
 `nix develop` の中で依存を入れる `pnpm install` も、これまでどおり safe-chain を通して流してください(`nix build` の依存の取り込みは safe-chain を通らず、`pnpm-lock.yaml` のハッシュで固まります)。
 
+`nix develop` の pnpm は nixpkgs の版で、`package.json` の `packageManager` と版が違うとき、pnpm が指定の版を初回に取りに行きます(ネットワークが要ります。取得後はキャッシュされます)。
+
 direnv を使うなら、`.envrc` の `use flake` で `nix develop` の環境に自動で入れます。
 
 ## Security
