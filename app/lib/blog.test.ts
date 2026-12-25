@@ -3,7 +3,13 @@ import { excerpt, getAllPosts, getPostBySlug } from "./blog";
 
 describe("excerpt", () => {
   it("タグを外し、空白をまとめる", () => {
-    expect(excerpt("<h1>見出し</h1>\n<p>本文  です</p>")).toBe("見出し 本文 です");
+    expect(excerpt("<h2>見出し</h2>\n<p>本文  です</p>")).toBe("見出し 本文 です");
+  });
+
+  it("先頭の <h1>(題の繰り返し)と script・style は除く", () => {
+    expect(excerpt("<h1>題</h1><p>本文</p><script>x()</script><style>p{}</style>")).toBe("本文");
+    // h1 が先頭でなければ残す
+    expect(excerpt("<p>前置き</p><h1>題</h1>")).toBe("前置き 題");
   });
 
   it("HTML の実体参照を戻す", () => {

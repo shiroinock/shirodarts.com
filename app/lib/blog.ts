@@ -10,10 +10,13 @@ export interface PostMetadata {
 const EXCERPT_LENGTH = 120;
 
 /**
- * 記事の HTML から、description に使う文を作る(タグを外し、空白をまとめ、先頭の 120 字)
+ * 記事の HTML から、description に使う文を作る。
+ * 先頭の <h1>(題の繰り返し)と script・style を除き、タグを外し、空白をまとめ、先頭の 120 字にする
  */
 export function excerpt(html: string, maxLength = EXCERPT_LENGTH): string {
   const text = html
+    .replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, "")
+    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
@@ -59,8 +62,8 @@ function parseFrontmatter(markdown: string): {
   const data: PostMetadata = { title: "", date: "" };
 
   // シンプルなYAMLパース（title と date のみ）
-  const titleMatch = frontmatter.match(/title:\s*["'](.*)["']/);
-  const dateMatch = frontmatter.match(/date:\s*["'](.*)["']/);
+  const titleMatch = frontmatter.match(/^title:\s*["'](.*)["']/m);
+  const dateMatch = frontmatter.match(/^date:\s*["'](.*)["']/m);
   const descriptionMatch = frontmatter.match(/^description:\s*["'](.*)["']/m);
 
   if (titleMatch?.[1]) {

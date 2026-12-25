@@ -8,7 +8,7 @@ export function pageTitle(title?: string): string {
 
 /** canonical の URL。クエリとフラグメントは付けない。末尾の / は(トップ以外)落とす */
 export function canonicalUrl(path: string): string {
-  const clean = path.split(/[?#]/)[0] ?? "/";
+  const clean = (path.split(/[?#]/)[0] ?? "/").replace(/\/{2,}/g, "/");
   const normalized = clean.length > 1 ? clean.replace(/\/+$/, "") : clean;
   return `${SITE_URL}${normalized === "" ? "/" : normalized}`;
 }

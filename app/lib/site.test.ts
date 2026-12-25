@@ -20,5 +20,6 @@ describe("canonicalUrl", () => {
   it("クエリ・フラグメント・末尾の / を落とす", () => {
     expect(canonicalUrl("/blog/")).toBe(`${SITE_URL}/blog`);
     expect(canonicalUrl("/blog/hello?utm=x#top")).toBe(`${SITE_URL}/blog/hello`);
+    expect(canonicalUrl("//blog")).toBe(`${SITE_URL}/blog`);
   });
 });
