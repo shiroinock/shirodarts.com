@@ -1,5 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { getAllPosts, getPostBySlug } from "./blog";
+import { excerpt, getAllPosts, getPostBySlug } from "./blog";
+
+describe("excerpt", () => {
+  it("タグを外し、空白をまとめる", () => {
+    expect(excerpt("<h1>見出し</h1>\n<p>本文  です</p>")).toBe("見出し 本文 です");
+  });
+
+  it("HTML の実体参照を戻す", () => {
+    expect(excerpt("<p>a &amp; b &lt;c&gt; &quot;d&quot;</p>")).toBe('a & b <c> "d"');
+  });
+
+  it("上限(既定 120 字)を超えたら、字数で切って … を付ける", () => {
+    const long = `<p>${"あ".repeat(130)}</p>`;
+    const result = excerpt(long);
+
+    expect(Array.from(result)).toHaveLength(121);
+    expect(result.endsWith("…")).toBe(true);
+    expect(excerpt(`<p>${"あ".repeat(120)}</p>`)).toBe("あ".repeat(120));
+  });
+});
 
 describe("getAllPosts", () => {
   it("記事を日付の降順で返す", async () => {

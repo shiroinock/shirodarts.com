@@ -28,6 +28,7 @@ const handler: NotFoundHandler = (c) => {
         <a href="/blog">ブログへ</a>
       </p>
     </div>,
+    { title: "ページが見つかりません", noindex: true },
   );
 };
 
