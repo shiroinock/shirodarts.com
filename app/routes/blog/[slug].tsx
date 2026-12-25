@@ -151,12 +151,6 @@ const contentClassName = css`
 	}
 `;
 
-const notFoundClassName = css`
-	text-align: center;
-	padding: 4rem 1rem;
-	color: #666;
-`;
-
 export default async function BlogPost(c: Context) {
   const slug = c.req.param("slug");
   if (!slug) {
@@ -165,18 +159,7 @@ export default async function BlogPost(c: Context) {
   const post = await getPostBySlug(slug);
 
   if (!post) {
-    return (
-      <div class={containerClassName}>
-        <nav class={navClassName}>
-          <a href="/">ホーム</a>
-          <span>/</span>
-          <a href="/blog">ブログ</a>
-        </nav>
-        <div class={notFoundClassName}>
-          <h1>404 - 記事が見つかりません</h1>
-        </div>
-      </div>
-    );
+    return c.notFound();
   }
 
   return (

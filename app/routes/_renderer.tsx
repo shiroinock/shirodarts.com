@@ -11,7 +11,15 @@ export default jsxRenderer(({ children }) => {
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <Style />
       </head>
-      <body>{children}</body>
+      <body>
+        <header>
+          <a href="/">shirodarts.com</a>
+        </header>
+        <main>{children}</main>
+        <footer>
+          <small>&copy; shirodarts.com</small>
+        </footer>
+      </body>
     </html>
   );
 });

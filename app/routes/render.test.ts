@@ -27,15 +27,34 @@ function head(html: string): string {
 }
 
 describe.each([
-  ["トップ", () => "/"],
-  ["記事一覧", () => "/blog"],
-  ["記事", () => postPath],
-])("%s", (_name, getPath) => {
-  it("200 で HTML を返す", async () => {
-    const { res } = await render(getPath());
+  ["トップ", () => "/", 200],
+  ["記事一覧", () => "/blog", 200],
+  ["記事", () => postPath, 200],
+  ["無い記事", () => "/blog/this-post-does-not-exist", 404],
+  ["無いページ", () => "/this-page-does-not-exist", 404],
+])("%s", (_name, getPath, status) => {
+  it(`${status} で HTML を返す`, async () => {
+    const { res, html } = await render(getPath());
 
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(status);
+    if (status === 404) {
+      // _404.tsx のページが出ている(Hono 既定の "404 Not Found" ではない)
+      expect(html).toContain("ページが見つかりません");
+    }
     expect(res.headers.get("content-type")).toContain("text/html");
+  });
+
+  it("<header>・<main>・<footer> が 1 つずつ、この順にある", async () => {
+    const { html } = await render(getPath());
+
+    for (const tag of ["header", "main", "footer"]) {
+      expect(html.match(new RegExp(`<${tag}[\\s>]`, "g"))).toHaveLength(1);
+    }
+    const at = (tag: string) => html.search(new RegExp(`<${tag}[\\s>]`));
+    expect(at("header")).toBeLessThan(at("main"));
+    expect(at("main")).toBeLessThan(at("footer"));
+    // ページの本文(見出し)が <main> の中に入っている
+    expect(html).toMatch(/<main[\s>][\s\S]*<h1[\s>][\s\S]*<\/main>/);
   });
 
   it("<!DOCTYPE html> で始まり、lang が ja", async () => {
