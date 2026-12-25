@@ -32,6 +32,23 @@ describe("excerpt", () => {
     ).toBe("a & b <c> \"d\" 'e' 'f' g");
   });
 
+  it("不正な数値参照では落ちず、二重に戻さない", () => {
+    expect(excerpt("<p>&#x110000; &#99999999; &#xD800; &foo;</p>")).toBe(
+      "&#x110000; &#99999999; &#xD800; &foo;",
+    );
+    expect(excerpt("<p>&#38;lt;</p>")).toBe("&lt;");
+  });
+
+  it("表のセルの間に空白を入れる", () => {
+    expect(
+      excerpt("<table><tr><th>名前</th><th>値</th></tr><tr><td>a</td><td>b</td></tr></table>"),
+    ).toBe("名前 値 a b");
+  });
+
+  it("<preview> のような別のタグを <pre> と取り違えない", () => {
+    expect(excerpt("<p>前<preview>x</preview>後</p><pre>code</pre>")).toBe("前x後");
+  });
+
   it("上限(既定 120 字)を超えたら、字数で切って … を付ける", () => {
     const long = `<p>${"あ".repeat(130)}</p>`;
     const result = excerpt(long);

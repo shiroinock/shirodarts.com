@@ -10,6 +10,8 @@ type Head = {
   type?: "website" | "article";
   /** true なら検索に載せない(robots noindex)。canonical と og:url も出さない(404 用) */
   noindex?: boolean;
+  /** canonical と og:url に使う path。無ければリクエストの path(記事は、見つけた記事の slug から作った path を渡す) */
+  path?: string;
   /** JSON-LD(構造化データ)。そのまま `<script type="application/ld+json">` に入れる */
   jsonLd?: Record<string, unknown>;
 };

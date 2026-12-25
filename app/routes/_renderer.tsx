@@ -2,9 +2,9 @@ import { Style } from "hono/css";
 import { jsxRenderer } from "hono/jsx-renderer";
 import { canonicalUrl, pageTitle, SITE_NAME } from "../lib/site";
 
-export default jsxRenderer(({ children, title, description, type, noindex, jsonLd }, c) => {
+export default jsxRenderer(({ children, title, description, type, noindex, path, jsonLd }, c) => {
   const fullTitle = pageTitle(title);
-  const url = canonicalUrl(c.req.path);
+  const url = canonicalUrl(path ?? c.req.path);
 
   return (
     <html lang="ja">

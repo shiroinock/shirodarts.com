@@ -79,6 +79,18 @@ describe("記事", () => {
   });
 });
 
+describe("記事の別の書き方の URL", () => {
+  it("パーセントエンコードした URL でも、canonical は記事の slug から作る", async () => {
+    const encoded = `%${(postSlug.codePointAt(0) ?? 0).toString(16)}${postSlug.slice(1)}`;
+    const res = await app.request(`/blog/${encoded}`);
+    const head = (await res.text()).match(/<head\b[^>]*>([\s\S]*?)<\/head>/)?.[1] ?? "";
+
+    expect(res.status).toBe(200);
+    expect(head).toContain(`<link rel="canonical" href="${SITE_URL}/blog/${postSlug}"`);
+    expect(metaContent(head, "property", "og:url")).toBe(`${SITE_URL}/blog/${postSlug}`);
+  });
+});
+
 describe("無いページ", () => {
   it.each(["/blog/this-post-does-not-exist", "/this-page-does-not-exist"])(
     "%s は noindex で、canonical と og:url が無い",

@@ -164,6 +164,8 @@ export default async function BlogPost(c: Context) {
   }
 
   const { title, date } = post.metadata;
+  // 入ってきた path ではなく、見つけた記事の slug から作る(別の書き方の URL でも canonical は 1 つ)
+  const postPath = `/blog/${post.slug}`;
   const description = post.metadata.description || excerpt(post.content, title);
 
   return c.render(
@@ -183,14 +185,15 @@ export default async function BlogPost(c: Context) {
       title,
       description,
       type: "article",
+      path: postPath,
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         ...(title ? { headline: title } : {}),
         ...(date ? { datePublished: date } : {}),
         ...(description ? { description } : {}),
-        url: canonicalUrl(c.req.path),
-        mainEntityOfPage: canonicalUrl(c.req.path),
+        url: canonicalUrl(postPath),
+        mainEntityOfPage: canonicalUrl(postPath),
         inLanguage: "ja",
       },
     },

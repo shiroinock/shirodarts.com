@@ -9,21 +9,35 @@ export interface PostMetadata {
 
 const EXCERPT_LENGTH = 120;
 
+const NAMED_ENTITIES: Record<string, string> = {
+  nbsp: " ",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  amp: "&",
+};
+
+/** 実体参照を 1 つ戻す。不正な値(範囲外・サロゲート)はそのまま残す */
+function decodeEntity(match: string, body: string): string {
+  const named = NAMED_ENTITIES[body.toLowerCase()];
+  if (named !== undefined) {
+    return named;
+  }
+  const code = /^#x/i.test(body) ? Number.parseInt(body.slice(2), 16) : Number(body.slice(1));
+  const valid = Number.isInteger(code) && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff);
+  return valid ? String.fromCodePoint(code) : match;
+}
+
 /** HTML をプレーンな文にする(ブロックのタグは空白に、行内のタグは何も入れずに外す) */
 function textOf(html: string): string {
   return html
-    .replace(/<(script|style|pre)[^>]*>[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<\/?(p|h[1-6]|li|ul|ol|br|blockquote|tr|table|div|hr)\b[^>]*>/gi, " ")
-    .replace(/<[^>]*>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) =>
-      String.fromCodePoint(Number.parseInt(hex, 16)),
+    .replace(/<(script|style|pre)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(
+      /<\/?(p|h[1-6]|li|ul|ol|dl|dt|dd|br|blockquote|table|thead|tbody|tr|th|td|div|section|figure|hr)\b[^>]*>/gi,
+      " ",
     )
-    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&amp;/g, "&")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, decodeEntity)
     .replace(/\s+/g, " ")
     .trim();
 }
