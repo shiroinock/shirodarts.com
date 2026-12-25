@@ -170,3 +170,7 @@ terraform/*.auto.tfvars
 *api-key*
 *token*
 *access_token*
+
+# Nix / direnv
+/result
+.direnv/

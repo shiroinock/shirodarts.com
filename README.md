@@ -58,6 +58,36 @@ pnpm preview
 pnpm deploy:cf
 ```
 
+## Nix
+
+flake で、Node 24・pnpm・gitleaks がそろった開発環境と、サイトのビルドを用意しています。Nix は使わなくても開発できます。
+
+```bash
+# 開発環境(Node 24・pnpm・gitleaks)
+nix develop
+
+# サイトをビルド(./result に dist と同じ中身が出ます)
+nix build
+
+# flake の検査(ビルドを含む)
+nix flake check
+
+# GitHub から直接ビルド
+nix build github:shiroinock/shirodarts.com
+```
+
+`nix build` は `pnpm-lock.yaml` から取り込んだ依存を `flake.nix` の `pnpmDeps` のハッシュで固めて、ネットに出ずにビルドします。`pnpm-lock.yaml` を変えたら、`pnpmDeps` の `hash` も直します。PR では CI の `Nix のハッシュ` が、ずれていれば落ちて知らせます。次のコマンドで直せます。
+
+```bash
+nix run github:shiroinock/workflows#nix-hashes -- --fix .#default.pnpmDeps
+```
+
+`nix develop` の中で依存を入れる `pnpm install` も、これまでどおり safe-chain を通して流してください(`nix build` の依存の取り込みは safe-chain を通らず、`pnpm-lock.yaml` のハッシュで固まります)。
+
+`nix develop` の pnpm は nixpkgs の版で、`package.json` の `packageManager` と版が違うとき、pnpm が指定の版を初回に取りに行きます(ネットワークが要ります。取得後はキャッシュされます)。
+
+direnv を使うなら、`.envrc` の `use flake` で `nix develop` の環境に自動で入れます。
+
 ## Security
 
 このプロジェクトは機密情報保護のため、以下の多層防御を実装しています：
