@@ -27,15 +27,27 @@ function head(html: string): string {
 }
 
 describe.each([
-  ["トップ", () => "/"],
-  ["記事一覧", () => "/blog"],
-  ["記事", () => postPath],
-])("%s", (_name, getPath) => {
-  it("200 で HTML を返す", async () => {
+  ["トップ", () => "/", 200],
+  ["記事一覧", () => "/blog", 200],
+  ["記事", () => postPath, 200],
+  ["無い記事", () => "/blog/this-post-does-not-exist", 404],
+  ["無いページ", () => "/this-page-does-not-exist", 404],
+])("%s", (_name, getPath, status) => {
+  it(`${status} で HTML を返す`, async () => {
     const { res } = await render(getPath());
 
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(status);
     expect(res.headers.get("content-type")).toContain("text/html");
+  });
+
+  it("<header>・<main>・<footer> が 1 つずつ、この順にある", async () => {
+    const { html } = await render(getPath());
+
+    for (const tag of ["header", "main", "footer"]) {
+      expect(html.match(new RegExp(`<${tag}[\\s>]`, "g"))).toHaveLength(1);
+    }
+    expect(html.indexOf("<header")).toBeLessThan(html.indexOf("<main"));
+    expect(html.indexOf("<main")).toBeLessThan(html.indexOf("<footer"));
   });
 
   it("<!DOCTYPE html> で始まり、lang が ja", async () => {
