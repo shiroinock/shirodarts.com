@@ -2,11 +2,11 @@
 # raises the lockfile but not the hash). Fix it with
 # `nix run github:shiroinock/workflows#nix-hashes -- --fix .#default.pnpmDeps`.
 # The job lives in shiroinock/workflows; change it there, not here. Pinned to a commit that was
-# read, like the other workflows that call it; Renovate raises the SHA in all of them together.
+# read; Renovate raises the SHA.
 name: Nix のハッシュ
 
 on:
-  # Every PR: a required check has to report on all of them.
+  # Every PR, so that the check can be made required later.
   pull_request:
 
 permissions: {}
