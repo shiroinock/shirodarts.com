@@ -40,7 +40,8 @@
             ];
 
             # 依存は pnpm-lock.yaml から取り込み、このハッシュで固める。
-            # pnpm-lock.yaml を変えたら、ここも直す(lib.fakeHash にして一度ビルドすると、正しい値が出る)。
+            # pnpm-lock.yaml を変えたら、ここも直す(CI の「Nix のハッシュ」が知らせる。
+            # nix run github:shiroinock/workflows#nix-hashes -- --fix .#default.pnpmDeps で直せる)。
             pnpmDeps = pkgs.fetchPnpmDeps {
               inherit (finalAttrs) pname version src;
               inherit pnpm;

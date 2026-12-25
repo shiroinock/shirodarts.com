@@ -12,6 +12,10 @@
 - **トリガー**: mainへのpush、PRの作成/更新
 - **内容**: Gitleaksによるシークレットスキャン
 
+### Nix のハッシュ (`nix-hashes.yml`)
+- **トリガー**: PRの作成/更新(すべてのPR)
+- **内容**: `flake.nix` の `pnpmDeps` のハッシュが `pnpm-lock.yaml` と合っているかを確認(共通の再利用ワークフローを呼ぶ)。ずれたら `nix run github:shiroinock/workflows#nix-hashes -- --fix .#default.pnpmDeps` で直す
+
 ### Deploy (`deploy.yml`)
 - **トリガー**: PRの作成/更新(プレビュー)、main で CI が通ったとき(本番。`workflow_run`)
   - マージ予約の自動マージは GITHUB_TOKEN で行うので push のイベントが出ない。マージ予約がそのあと main の CI を走らせ直すので、CI の完了を合図に本番へ出す

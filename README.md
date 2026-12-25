@@ -76,7 +76,11 @@ nix flake check
 nix build github:shiroinock/shirodarts.com
 ```
 
-`nix build` は `pnpm-lock.yaml` から取り込んだ依存を `flake.nix` の `pnpmDeps` のハッシュで固めて、ネットに出ずにビルドします。`pnpm-lock.yaml` を変えたら、`pnpmDeps` の `hash` を `pkgs.lib.fakeHash` にして `nix build` を流し、出てきた値に差し替えてください。
+`nix build` は `pnpm-lock.yaml` から取り込んだ依存を `flake.nix` の `pnpmDeps` のハッシュで固めて、ネットに出ずにビルドします。`pnpm-lock.yaml` を変えたら、`pnpmDeps` の `hash` も直します。PR では CI の `Nix のハッシュ` が、ずれていれば落ちて知らせます。次のコマンドで直せます。
+
+```bash
+nix run github:shiroinock/workflows#nix-hashes -- --fix .#default.pnpmDeps
+```
 
 `nix develop` の中で依存を入れる `pnpm install` も、これまでどおり safe-chain を通して流してください(`nix build` の依存の取り込みは safe-chain を通らず、`pnpm-lock.yaml` のハッシュで固まります)。
 
