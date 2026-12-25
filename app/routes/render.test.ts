@@ -53,6 +53,8 @@ describe.each([
     const at = (tag: string) => html.search(new RegExp(`<${tag}[\\s>]`));
     expect(at("header")).toBeLessThan(at("main"));
     expect(at("main")).toBeLessThan(at("footer"));
+    // ページの本文(見出し)が <main> の中に入っている
+    expect(html).toMatch(/<main[\s>][\s\S]*<h1[\s>][\s\S]*<\/main>/);
   });
 
   it("<!DOCTYPE html> で始まり、lang が ja", async () => {
