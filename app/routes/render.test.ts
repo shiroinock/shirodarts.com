@@ -34,9 +34,13 @@ describe.each([
   ["無いページ", () => "/this-page-does-not-exist", 404],
 ])("%s", (_name, getPath, status) => {
   it(`${status} で HTML を返す`, async () => {
-    const { res } = await render(getPath());
+    const { res, html } = await render(getPath());
 
     expect(res.status).toBe(status);
+    if (status === 404) {
+      // _404.tsx のページが出ている(Hono 既定の "404 Not Found" ではない)
+      expect(html).toContain("ページが見つかりません");
+    }
     expect(res.headers.get("content-type")).toContain("text/html");
   });
 
@@ -46,8 +50,9 @@ describe.each([
     for (const tag of ["header", "main", "footer"]) {
       expect(html.match(new RegExp(`<${tag}[\\s>]`, "g"))).toHaveLength(1);
     }
-    expect(html.indexOf("<header")).toBeLessThan(html.indexOf("<main"));
-    expect(html.indexOf("<main")).toBeLessThan(html.indexOf("<footer"));
+    const at = (tag: string) => html.search(new RegExp(`<${tag}[\\s>]`));
+    expect(at("header")).toBeLessThan(at("main"));
+    expect(at("main")).toBeLessThan(at("footer"));
   });
 
   it("<!DOCTYPE html> で始まり、lang が ja", async () => {
