@@ -9,22 +9,36 @@ export interface PostMetadata {
 
 const EXCERPT_LENGTH = 120;
 
-/**
- * 記事の HTML から、description に使う文を作る。
- * 先頭の <h1>(題の繰り返し)と script・style を除き、タグを外し、空白をまとめ、先頭の 120 字にする
- */
-export function excerpt(html: string, maxLength = EXCERPT_LENGTH): string {
-  const text = html
-    .replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, "")
-    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<[^>]*>/g, " ")
+/** HTML をプレーンな文にする(ブロックのタグは空白に、行内のタグは何も入れずに外す) */
+function textOf(html: string): string {
+  return html
+    .replace(/<(script|style|pre)[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<\/?(p|h[1-6]|li|ul|ol|br|blockquote|tr|table|div|hr)\b[^>]*>/gi, " ")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) =>
+      String.fromCodePoint(Number.parseInt(hex, 16)),
+    )
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
     .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/**
+ * 記事の HTML から、description に使う文を作る(先頭の 120 字)。
+ * 本文の先頭の <h1> が記事の題と同じなら、題の繰り返しなので除く。コードのブロックと script・style も除く
+ */
+export function excerpt(html: string, title = "", maxLength = EXCERPT_LENGTH): string {
+  const leadingH1 = html.match(/^\s*<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  const body =
+    leadingH1 && title && textOf(leadingH1[1] ?? "") === title
+      ? html.slice(leadingH1[0].length)
+      : html;
+  const text = textOf(body);
   const chars = Array.from(text);
   return chars.length > maxLength ? `${chars.slice(0, maxLength).join("")}…` : text;
 }

@@ -83,8 +83,10 @@ describe("無いページ", () => {
   it.each(["/blog/this-post-does-not-exist", "/this-page-does-not-exist"])(
     "%s は noindex で、canonical と og:url が無い",
     async (path) => {
-      const head = await headOf(path);
+      const res = await app.request(path);
+      const head = (await res.text()).match(/<head\b[^>]*>([\s\S]*?)<\/head>/)?.[1] ?? "";
 
+      expect(res.status).toBe(404);
       expect(head).toContain("<title>ページが見つかりません | shirodarts.com</title>");
       expect(head).toContain('<meta name="robots" content="noindex"');
       expect(head).not.toContain('rel="canonical"');

@@ -6,14 +6,30 @@ describe("excerpt", () => {
     expect(excerpt("<h2>見出し</h2>\n<p>本文  です</p>")).toBe("見出し 本文 です");
   });
 
-  it("先頭の <h1>(題の繰り返し)と script・style は除く", () => {
-    expect(excerpt("<h1>題</h1><p>本文</p><script>x()</script><style>p{}</style>")).toBe("本文");
+  it("先頭の <h1> が記事の題と同じなら除く(違えば残す)", () => {
+    expect(excerpt("<h1>題</h1><p>本文</p>", "題")).toBe("本文");
+    expect(excerpt("<h1>見出し</h1><p>本文</p>", "題")).toBe("見出し 本文");
+    expect(excerpt("<h1>題</h1><p>本文</p>")).toBe("題 本文");
     // h1 が先頭でなければ残す
-    expect(excerpt("<p>前置き</p><h1>題</h1>")).toBe("前置き 題");
+    expect(excerpt("<p>前置き</p><h1>題</h1>", "題")).toBe("前置き 題");
+  });
+
+  it("script・style・コードのブロックは除く", () => {
+    expect(
+      excerpt("<pre><code>x()</code></pre><p>本文</p><script>y()</script><style>p{}</style>"),
+    ).toBe("本文");
+  });
+
+  it("行内のタグは空白を入れずに外す", () => {
+    expect(excerpt('<p>詳しくは<a href="/x">こちら</a>をご覧<strong>ください</strong>。</p>')).toBe(
+      "詳しくはこちらをご覧ください。",
+    );
   });
 
   it("HTML の実体参照を戻す", () => {
-    expect(excerpt("<p>a &amp; b &lt;c&gt; &quot;d&quot;</p>")).toBe('a & b <c> "d"');
+    expect(
+      excerpt("<p>a &amp; b &lt;c&gt; &quot;d&quot; &#39;e&#39; &#x27;f&#x27;&nbsp;g</p>"),
+    ).toBe("a & b <c> \"d\" 'e' 'f' g");
   });
 
   it("上限(既定 120 字)を超えたら、字数で切って … を付ける", () => {

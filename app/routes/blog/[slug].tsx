@@ -164,7 +164,7 @@ export default async function BlogPost(c: Context) {
   }
 
   const { title, date } = post.metadata;
-  const description = post.metadata.description || excerpt(post.content);
+  const description = post.metadata.description || excerpt(post.content, title);
 
   return c.render(
     <div class={containerClassName}>
@@ -186,9 +186,9 @@ export default async function BlogPost(c: Context) {
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
-        headline: title,
+        ...(title ? { headline: title } : {}),
         ...(date ? { datePublished: date } : {}),
-        description,
+        ...(description ? { description } : {}),
         url: canonicalUrl(c.req.path),
         mainEntityOfPage: canonicalUrl(c.req.path),
         inLanguage: "ja",
