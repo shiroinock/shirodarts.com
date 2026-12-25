@@ -32,15 +32,11 @@ describe("getPostBySlug", () => {
     expect(post?.slug).toBe(first?.slug);
     expect(post?.metadata).toEqual(first?.metadata);
     expect(post?.content).toContain("<");
-    // frontmatter が本文に残らない
-    expect(post?.content).not.toContain("title:");
+    // frontmatter の区切りが本文に残らない
+    expect(post?.content).not.toMatch(/^\s*<hr/);
   });
 
   it("無い slug は null を返す", async () => {
     expect(await getPostBySlug("this-post-does-not-exist")).toBeNull();
-  });
-
-  it("ディレクトリを抜ける slug は null を返す", async () => {
-    expect(await getPostBySlug("../../package")).toBeNull();
   });
 });

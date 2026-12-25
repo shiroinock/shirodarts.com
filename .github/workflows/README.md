@@ -6,7 +6,7 @@
 
 ### CI (`ci.yml`)
 - **トリガー**: mainへのpush、PRの作成/更新
-- **内容**: Lint、Type check、Build確認
+- **内容**: Lint、Type check、Test、Build確認
 
 ### Security Scan (`security-scan.yml`)
 - **トリガー**: mainへのpush、PRの作成/更新

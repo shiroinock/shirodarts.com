@@ -10,7 +10,10 @@ let postPath: string;
 beforeAll(async () => {
   app = createApp();
   const [first] = await getAllPosts();
-  postPath = `/blog/${first?.slug}`;
+  if (!first) {
+    throw new Error("content/blog に記事が無いので、記事ページを検査できない");
+  }
+  postPath = `/blog/${first.slug}`;
 });
 
 async function render(path: string) {
@@ -19,7 +22,7 @@ async function render(path: string) {
 }
 
 function head(html: string): string {
-  const match = html.match(/<head[^>]*>([\s\S]*?)<\/head>/);
+  const match = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/);
   return match?.[1] ?? "";
 }
 
