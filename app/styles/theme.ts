@@ -49,7 +49,7 @@ export const theme = css`
 			font-size: 1.0625rem;
 			font-weight: 400;
 			line-height: 1.8;
-			overflow-wrap: anywhere;
+			overflow-wrap: break-word;
 		}
 
 		header {
@@ -125,6 +125,11 @@ export const theme = css`
 		iframe,
 		svg {
 			max-width: 100%;
+		}
+
+		/* iframe と svg は height 属性の値を残す(auto にすると iframe は 150px に潰れる) */
+		img,
+		video {
 			height: auto;
 		}
 	}

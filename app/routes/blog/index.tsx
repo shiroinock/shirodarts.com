@@ -60,7 +60,7 @@ function Blog({ posts }: { posts: PostPreview[] }) {
         <ul class={postListClassName}>
           {posts.map((post) => (
             <li key={post.slug} class={postItemClassName}>
-              <div class={postMetaClassName}>{post.metadata.date}</div>
+              {post.metadata.date && <div class={postMetaClassName}>{post.metadata.date}</div>}
               <h2 class={postTitleClassName}>
                 <a href={`/blog/${post.slug}`}>{post.metadata.title}</a>
               </h2>

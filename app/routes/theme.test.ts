@@ -33,11 +33,15 @@ describe.each([
     const { style } = await styleOf(getPath());
 
     expect(style).toContain(":root");
-    for (const name of ["--bg", "--fg", "--muted", "--rule", "--link", "--measure"]) {
+    for (const name of ["--bg", "--fg", "--muted", "--rule", "--link", "--code-bg", "--measure"]) {
       expect(style).toContain(`${name}:`);
     }
     expect(style).toContain("color-scheme");
-    expect(style).toMatch(/@media\s*\(prefers-color-scheme:\s*dark\)/);
+    // 暗い側の @media の中で、色の変数が上書きされている
+    const dark = style.match(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{([\s\S]*)/)?.[1] ?? "";
+    for (const name of ["--bg", "--fg", "--muted", "--rule", "--link", "--code-bg"]) {
+      expect(dark).toContain(`${name}:`);
+    }
   });
 
   it("Web フォントも外の CSS も読み込まず、JS も足さない", async () => {
