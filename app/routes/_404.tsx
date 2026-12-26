@@ -2,18 +2,8 @@ import type { NotFoundHandler } from "hono";
 import { css } from "hono/css";
 
 const className = css`
-	text-align: center;
-	padding: 4rem 1rem;
-	font-family: sans-serif;
-	color: #666;
-
-	a {
-		color: #0070f3;
-		text-decoration: none;
-
-		&:hover {
-			text-decoration: underline;
-		}
+	span {
+		color: var(--muted);
 	}
 `;
 
