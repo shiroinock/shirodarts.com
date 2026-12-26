@@ -2,29 +2,20 @@ import { css } from "hono/css";
 import { createRoute } from "honox/factory";
 import { SITE_NAME, SITE_URL } from "../lib/site";
 
-const className = css`
-	font-family: sans-serif;
-`;
-
 const linksClassName = css`
 	margin-top: 1.5rem;
 	display: flex;
-	gap: 1rem;
-	font-size: 0.9rem;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
 
-	a {
-		color: #0070f3;
-		text-decoration: none;
-
-		&:hover {
-			text-decoration: underline;
-		}
+	span {
+		color: var(--muted);
 	}
 `;
 
 function Home() {
   return (
-    <div class={className}>
+    <div>
       <h1>Welcome to shirodarts.com</h1>
       <p>Built with HonoX and Cloudflare Pages</p>
       <div class={linksClassName}>

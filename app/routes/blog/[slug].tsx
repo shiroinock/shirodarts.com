@@ -3,50 +3,24 @@ import { css } from "hono/css";
 import { excerpt, getPostBySlug } from "../../lib/blog";
 import { canonicalUrl } from "../../lib/site";
 
-const containerClassName = css`
-	max-width: 800px;
-	margin: 0 auto;
-	padding: 2rem 1rem;
-	font-family: sans-serif;
-`;
-
 const navClassName = css`
 	margin-bottom: 2rem;
 	display: flex;
 	gap: 0.5rem;
 	align-items: center;
 	font-size: 0.9rem;
-	color: #666;
-
-	a {
-		color: #0070f3;
-		text-decoration: none;
-
-		&:hover {
-			text-decoration: underline;
-		}
-	}
-`;
-
-const titleClassName = css`
-	font-size: 2.5rem;
-	margin-bottom: 0.5rem;
-	color: #333;
-	line-height: 1.2;
+	color: var(--muted);
 `;
 
 const metaClassName = css`
-	color: #666;
+	color: var(--muted);
 	font-size: 0.9rem;
-	margin-bottom: 2rem;
+	margin: -0.5rem 0 2rem;
 	padding-bottom: 1rem;
-	border-bottom: 1px solid #eee;
+	border-bottom: 1px solid var(--rule);
 `;
 
 const contentClassName = css`
-	line-height: 1.8;
-	color: #333;
-
 	h1,
 	h2,
 	h3,
@@ -55,46 +29,42 @@ const contentClassName = css`
 	h6 {
 		margin-top: 2rem;
 		margin-bottom: 1rem;
-		line-height: 1.3;
+	}
+
+	h1 {
+		font-size: 1.5rem;
 	}
 
 	h2 {
-		font-size: 1.8rem;
-		border-bottom: 2px solid #eee;
-		padding-bottom: 0.5rem;
+		font-size: 1.2rem;
+		padding-bottom: 0.4rem;
+		border-bottom: 1px solid var(--rule);
 	}
 
-	h3 {
-		font-size: 1.4rem;
+	li {
+		margin-bottom: 0.5rem;
 	}
 
-	p {
-		margin-bottom: 1rem;
-	}
-
-	a {
-		color: #0070f3;
-		text-decoration: none;
-
-		&:hover {
-			text-decoration: underline;
-		}
+	ul,
+	ol {
+		padding-left: 1.5rem;
 	}
 
 	code {
-		background: #f5f5f5;
-		padding: 0.2rem 0.4rem;
-		border-radius: 3px;
-		font-family: "Consolas", "Monaco", "Courier New", monospace;
+		background: var(--code-bg);
+		padding: 0.15rem 0.35rem;
+		border-radius: 4px;
+		font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
 		font-size: 0.9em;
 	}
 
 	pre {
-		background: #f5f5f5;
+		background: var(--code-bg);
 		padding: 1rem;
-		border-radius: 5px;
+		border-radius: 6px;
 		overflow-x: auto;
-		margin-bottom: 1rem;
+		margin: 0 0 1rem;
+		line-height: 1.6;
 
 		code {
 			background: none;
@@ -103,51 +73,40 @@ const contentClassName = css`
 	}
 
 	blockquote {
-		border-left: 4px solid #ddd;
+		border-left: 3px solid var(--rule);
 		padding-left: 1rem;
-		margin-left: 0;
-		color: #666;
-		font-style: italic;
-	}
-
-	ul,
-	ol {
-		margin-bottom: 1rem;
-		padding-left: 2rem;
-	}
-
-	li {
-		margin-bottom: 0.5rem;
+		margin: 0 0 1rem;
+		color: var(--muted);
 	}
 
 	img {
-		max-width: 100%;
-		height: auto;
-		border-radius: 5px;
+		border-radius: 4px;
 		margin: 1rem 0;
 	}
 
 	table {
-		width: 100%;
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
 		border-collapse: collapse;
 		margin-bottom: 1rem;
 
 		th,
 		td {
-			border: 1px solid #ddd;
-			padding: 0.75rem;
+			border: 1px solid var(--rule);
+			padding: 0.5rem 0.75rem;
 			text-align: left;
 		}
 
 		th {
-			background: #f5f5f5;
-			font-weight: bold;
+			background: var(--code-bg);
+			font-weight: 700;
 		}
 	}
 
 	hr {
 		border: none;
-		border-top: 1px solid #eee;
+		border-top: 1px solid var(--rule);
 		margin: 2rem 0;
 	}
 `;
@@ -169,14 +128,14 @@ export default async function BlogPost(c: Context) {
   const description = post.metadata.description || excerpt(post.content, title);
 
   return c.render(
-    <div class={containerClassName}>
+    <div>
       <nav class={navClassName}>
         <a href="/">ホーム</a>
         <span>/</span>
         <a href="/blog">ブログ</a>
       </nav>
       <article>
-        <h1 class={titleClassName}>{title}</h1>
+        <h1>{title}</h1>
         <div class={metaClassName}>{date}</div>
         <div class={contentClassName} dangerouslySetInnerHTML={{ __html: post.content }} />
       </article>

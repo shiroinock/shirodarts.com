@@ -1,6 +1,7 @@
 import { Style } from "hono/css";
 import { jsxRenderer } from "hono/jsx-renderer";
 import { canonicalUrl, pageTitle, SITE_NAME } from "../lib/site";
+import { theme } from "../styles/theme";
 
 export default jsxRenderer(({ children, title, description, type, noindex, path, jsonLd }, c) => {
   const fullTitle = pageTitle(title);
@@ -29,7 +30,7 @@ export default jsxRenderer(({ children, title, description, type, noindex, path,
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
           />
         )}
-        <Style />
+        <Style>{theme}</Style>
       </head>
       <body>
         <header>
