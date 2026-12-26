@@ -1,5 +1,6 @@
 import { css } from "hono/css";
-import { getAllPosts } from "../../lib/blog";
+import { createRoute } from "honox/factory";
+import { getAllPosts, type PostPreview } from "../../lib/blog";
 
 const containerClassName = css`
 	max-width: 800px;
@@ -67,9 +68,7 @@ const postTitleClassName = css`
 	}
 `;
 
-export default async function Blog() {
-  const posts = await getAllPosts();
-
+function Blog({ posts }: { posts: PostPreview[] }) {
   return (
     <div class={containerClassName}>
       <nav class={navClassName}>
@@ -95,3 +94,12 @@ export default async function Blog() {
     </div>
   );
 }
+
+export default createRoute(async (c) => {
+  const posts = await getAllPosts();
+
+  return c.render(<Blog posts={posts} />, {
+    title: "Blog",
+    description: "shirodarts.com のブログの記事一覧。",
+  });
+});

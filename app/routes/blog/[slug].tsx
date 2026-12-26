@@ -1,6 +1,7 @@
 import type { Context } from "hono";
 import { css } from "hono/css";
-import { getPostBySlug } from "../../lib/blog";
+import { excerpt, getPostBySlug } from "../../lib/blog";
+import { canonicalUrl } from "../../lib/site";
 
 const containerClassName = css`
 	max-width: 800px;
@@ -162,7 +163,12 @@ export default async function BlogPost(c: Context) {
     return c.notFound();
   }
 
-  return (
+  const { title, date } = post.metadata;
+  // 入ってきた path ではなく、見つけた記事の slug から作る(別の書き方の URL でも canonical は 1 つ)
+  const postPath = `/blog/${encodeURIComponent(post.slug)}`;
+  const description = post.metadata.description || excerpt(post.content, title);
+
+  return c.render(
     <div class={containerClassName}>
       <nav class={navClassName}>
         <a href="/">ホーム</a>
@@ -170,10 +176,26 @@ export default async function BlogPost(c: Context) {
         <a href="/blog">ブログ</a>
       </nav>
       <article>
-        <h1 class={titleClassName}>{post.metadata.title}</h1>
-        <div class={metaClassName}>{post.metadata.date}</div>
+        <h1 class={titleClassName}>{title}</h1>
+        <div class={metaClassName}>{date}</div>
         <div class={contentClassName} dangerouslySetInnerHTML={{ __html: post.content }} />
       </article>
-    </div>
+    </div>,
+    {
+      title,
+      description,
+      type: "article",
+      path: postPath,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        ...(title ? { headline: title } : {}),
+        ...(date ? { datePublished: date } : {}),
+        ...(description ? { description } : {}),
+        url: canonicalUrl(postPath),
+        mainEntityOfPage: canonicalUrl(postPath),
+        inLanguage: "ja",
+      },
+    },
   );
 }

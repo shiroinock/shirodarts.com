@@ -1,4 +1,6 @@
 import { css } from "hono/css";
+import { createRoute } from "honox/factory";
+import { SITE_NAME, SITE_URL } from "../lib/site";
 
 const className = css`
 	font-family: sans-serif;
@@ -20,7 +22,7 @@ const linksClassName = css`
 	}
 `;
 
-export default function Home() {
+function Home() {
   return (
     <div class={className}>
       <h1>Welcome to shirodarts.com</h1>
@@ -39,3 +41,17 @@ export default function Home() {
     </div>
   );
 }
+
+export default createRoute((c) =>
+  c.render(<Home />, {
+    title: SITE_NAME,
+    description: "shirodarts の個人サイト。ブログと、GitHub・X へのリンクを載せています。",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: SITE_URL,
+      inLanguage: "ja",
+    },
+  }),
+);
