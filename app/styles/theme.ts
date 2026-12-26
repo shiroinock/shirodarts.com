@@ -46,7 +46,7 @@ export const theme = css`
 			font-family:
 				system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI",
 				"Yu Gothic", Meiryo, sans-serif;
-			font-size: 17px;
+			font-size: 1.0625rem;
 			font-weight: 400;
 			line-height: 1.8;
 			overflow-wrap: anywhere;
@@ -120,7 +120,10 @@ export const theme = css`
 			font-size: 0.85rem;
 		}
 
-		img {
+		img,
+		video,
+		iframe,
+		svg {
 			max-width: 100%;
 			height: auto;
 		}

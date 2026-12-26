@@ -18,8 +18,8 @@ const postListClassName = css`
 `;
 
 const postItemClassName = css`
-	display: grid;
-	grid-template-columns: 7.5rem 1fr;
+	display: flex;
+	flex-wrap: wrap;
 	gap: 0 1rem;
 	align-items: baseline;
 	padding: 0.75rem 0;
@@ -28,19 +28,19 @@ const postItemClassName = css`
 	&:last-child {
 		border-bottom: none;
 	}
-
-	@media (max-width: 30rem) {
-		grid-template-columns: 1fr;
-	}
 `;
 
+// 日付は固定の幅、題は残りの幅。狭い幅では題が下の行に折り返す(media query は使わない)
 const postMetaClassName = css`
+	flex: 0 0 7.5rem;
 	color: var(--muted);
 	font-size: 0.9rem;
 	font-variant-numeric: tabular-nums;
 `;
 
 const postTitleClassName = css`
+	flex: 1 1 16rem;
+	min-width: 0;
 	font-size: 1rem;
 	margin: 0;
 `;

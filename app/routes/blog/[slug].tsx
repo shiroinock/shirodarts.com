@@ -90,6 +90,7 @@ const contentClassName = css`
 		overflow-x: auto;
 		border-collapse: collapse;
 		margin-bottom: 1rem;
+		overflow-wrap: normal;
 
 		th,
 		td {
