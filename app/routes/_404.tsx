@@ -2,8 +2,6 @@ import type { NotFoundHandler } from "hono";
 import { css } from "hono/css";
 
 const className = css`
-	padding-block: 2rem;
-
 	span {
 		color: var(--muted);
 	}

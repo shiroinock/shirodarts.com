@@ -38,7 +38,9 @@ export const theme = css`
 		}
 
 		body {
-			margin: 0;
+			max-width: var(--measure);
+			margin: 0 auto;
+			padding-inline: 1rem;
 			background: var(--bg);
 			color: var(--fg);
 			font-family:
@@ -48,15 +50,6 @@ export const theme = css`
 			font-weight: 400;
 			line-height: 1.8;
 			overflow-wrap: anywhere;
-		}
-
-		header,
-		main,
-		footer {
-			width: 100%;
-			max-width: var(--measure);
-			margin-inline: auto;
-			padding-inline: 1rem;
 		}
 
 		header {
