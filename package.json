@@ -34,7 +34,7 @@
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@12.27.0",
+  "packageManager": "pnpm@12.31.0",
   "dependencies": {
     "hono": "^5.0.5",
     "honox": "^0.1.55",
